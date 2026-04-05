@@ -1,0 +1,38 @@
+<h1>Books</h1>
+
+<%= form_with url: books_path, method: :get, class: "search-form" do |form| %>
+  <%= form.search_field :q, value: @query, placeholder: "Search by title, author, or ISBN" %>
+  <%= form.submit "Search" %>
+<% end %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Cover</th>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Category</th>
+      <th>Available</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @books.each do |book| %>
+      <tr>
+        <td>
+          <% if book.cover_image.attached? %>
+            <%= image_tag url_for(book.cover_image), alt: "#{book.title} cover", width: 60 %>
+          <% else %>
+            <%= image_tag "books/default-cover.svg", alt: "#{book.title} cover", width: 60 %>
+          <% end %>
+        </td>
+        <td><%= book.title %></td>
+        <td><%= book.author %></td>
+        <td><%= book.category.name %></td>
+        <td><%= book.available_copies %> / <%= book.total_copies %></td>
+        <td><%= link_to "Details", book_path(book) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+

@@ -1,0 +1,33 @@
+<h1><%= @user.name %></h1>
+
+<p><strong>Email:</strong> <%= @user.email %></p>
+<p><strong>Role:</strong> <%= @user.role %></p>
+<p><strong>Status:</strong> <%= @user.status %></p>
+
+<p>
+  <%= link_to "Edit User", edit_admin_user_path(@user), class: "button" %>
+  <%= link_to "Back", admin_users_path %>
+</p>
+
+<h2>Borrowings</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Book</th>
+      <th>Status</th>
+      <th>Borrowed On</th>
+      <th>Due On</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @borrowings.each do |borrowing| %>
+      <tr>
+        <td><%= borrowing.book.title %></td>
+        <td><%= borrowing.status %></td>
+        <td><%= borrowing.borrowed_on %></td>
+        <td><%= borrowing.due_on %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+

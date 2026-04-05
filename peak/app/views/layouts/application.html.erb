@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Library Management System" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Library Management System">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="shortcut icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="top-nav">
+      <div class="container nav-inner">
+        <%= link_to "Library Management", root_path, class: "brand" %>
+        <nav>
+          <%= link_to "Books", books_path %>
+          <% if logged_in? %>
+            <%= link_to "My Borrowings", borrowings_path if current_user.member? %>
+            <%= link_to "My Profile", user_path(current_user) %>
+            <%= link_to "Admin", admin_root_path if current_user.admin? %>
+            <%= button_to "Log Out", log_out_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Sign Up", sign_up_path %>
+            <%= link_to "Log In", log_in_path %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

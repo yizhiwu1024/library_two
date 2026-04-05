@@ -1,0 +1,112 @@
+Final Project II ¨C Rails API 
+The overall goal of this assignment is to add an API to the web application from the first phase and develop a simple mobile application that consumes this API or provide extensive API testing using another tool such as Postman. The web application should be hosted on Heroku. 
+Functional Requirements 
+1. The application implements a fully functional json-based API for all relevant endpoints as necessary (at least 5 endpoints) 
+
+2. The application has an API based user authentication & authorization framework (included in the 5 endpoints) 
+
+3. The application uses Devise gem for implementing the complete user authentication/authorization framework 
+
+4. The mobile application (or Postman) tests the following: . User sign-up/login 
+
+. At least one page that uses a GET request responding with a collection of data 
+
+. At least one details page that uses a GET request for retrieving details of a single element in the data collection 
+
+
+
+
+
+Bonus 
+1. The application has an image upload functionality 
+
+2. The mobile application (or API testing process) (in addition to the above) has: . At least one action that uses a POST or PATCH request 
+
+. At least one action that uses a DELETE request 
+
+
+
+
+3. The web application sends notification emails based on certain user actions or events (other than registration emails) 
+
+
+Technical Requirements 
+1. The application is functional (no errors) and logically sound 
+
+2. The application is hosted on Heroku 
+
+3. Submission should include DB ER diagram and a description of the application flow 
+
+4. Submission should document the different API endpoints and their expected response 
+
+5. Add all project files in a zip archive and upload to Avenue 
+
+6. Submit a video (or link to a video) showing the API testing whether through a mobile application or Postman 
+
+7. Provide the link to the Heroku hosted website in your submission  
+
+8. Add seed data both locally and on Heroku 
+
+9. Create test accounts & provide their details 
+
+10. Add link to video recording for testing your web application 
+
+
+11. Include any special instructions necessary to run the application in your submission 
+
+
+Rubric 
+Criterion 
+ Points
+ 
+
+5 API endpoints 
+ 25 
+ 
+Using Devise gem for user authentication/authorization 
+ 10 
+ 
+API user authentication/authorization 
+ 15 
+ 
+API testing: user signup/login 
+ 10 
+ 
+API testing: page showing data collection 
+ 10 
+ 
+API testing: details page 
+ 10 
+ 
+Web Application is functional (no errors) 
+ 10 
+ 
+Web App Hosted on Heroku 
+ 10 
+ 
+Bonus: Web app has image upload functionality 
+ 10 
+ 
+Bonus: API POST/PATCH/DELETE requests tested 
+ 10 
+ 
+Bonus: Web App sends emails 
+ 10 
+ 
+No illustration video(s) 
+ -20 
+ 
+No seed data 
+ -10 
+ 
+No test accounts provided 
+ -10 
+ 
+No ER diagram and/or application flow document 
+ -5 
+ 
+
+
+ 
+ 
+

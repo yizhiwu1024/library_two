@@ -1,0 +1,20 @@
+<h1>My Borrowings</h1>
+
+<p><strong>Limit:</strong> You can borrow up to 5 books at the same time.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Book</th>
+      <th>Status</th>
+      <th>Borrowed On</th>
+      <th>Due On</th>
+      <th>Returned On</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <%= render partial: "borrowing", collection: @borrowings %>
+  </tbody>
+</table>
+

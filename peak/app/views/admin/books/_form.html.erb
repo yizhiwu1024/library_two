@@ -1,0 +1,50 @@
+<%= render "shared/errors", object: book %>
+
+<%= form_with model: [:admin, book], class: "card" do |form| %>
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :author %>
+    <%= form.text_field :author, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :isbn %>
+    <%= form.text_field :isbn, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :publisher %>
+    <%= form.text_field :publisher %>
+  </div>
+
+  <div class="field">
+    <%= form.label :published_on %>
+    <%= form.date_field :published_on %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description, "Book Description" %>
+    <%= form.text_area :description, rows: 5, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :category_id, "Category" %>
+    <%= form.collection_select :category_id, Category.order(:name), :id, :name, { prompt: "Select category" }, { required: true } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :total_copies %>
+    <%= form.number_field :total_copies, min: 0, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :available_copies %>
+    <%= form.number_field :available_copies, min: 0, required: true %>
+  </div>
+
+  <%= form.submit submit_text %>
+<% end %>

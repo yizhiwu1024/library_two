@@ -1,0 +1,15 @@
+<tr>
+  <td><%= borrowing.book.title %></td>
+  <td><%= borrowing.status %></td>
+  <td><%= borrowing.borrowed_on %></td>
+  <td><%= borrowing.due_on %></td>
+  <td><%= borrowing.returned_on.presence || "-" %></td>
+  <td>
+    <% if borrowing.borrowed? || borrowing.overdue? %>
+      <%= button_to "Renew (+10 days)", renew_borrowing_path(borrowing), method: :patch if borrowing.renewable? %>
+      <%= button_to "Return", return_book_borrowing_path(borrowing), method: :patch %>
+    <% else %>
+      <span>Completed</span>
+    <% end %>
+  </td>
+</tr>

@@ -1,0 +1,34 @@
+<h1><%= @user.name %></h1>
+<p><strong>Email:</strong> <%= @user.email %></p>
+<p><strong>Status:</strong> <%= @user.status %></p>
+
+<p>
+  <%= link_to "Edit Profile", edit_user_path(@user), class: "button" %>
+</p>
+
+<h2>Borrowing History</h2>
+<% if @borrowings.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Book</th>
+        <th>Status</th>
+        <th>Borrowed On</th>
+        <th>Due On</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @borrowings.each do |borrowing| %>
+        <tr>
+          <td><%= borrowing.book.title %></td>
+          <td><%= borrowing.status %></td>
+          <td><%= borrowing.borrowed_on %></td>
+          <td><%= borrowing.due_on %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No borrowings yet.</p>
+<% end %>
+

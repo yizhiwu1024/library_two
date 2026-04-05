@@ -1,0 +1,10 @@
+<%= render "shared/errors", object: category %>
+
+<%= form_with model: [:admin, category], class: "card" do |form| %>
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <%= form.submit submit_text %>
+<% end %>

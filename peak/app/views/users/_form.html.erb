@@ -1,0 +1,38 @@
+<%= render "shared/errors", object: user %>
+
+<%= form_with model: user, class: "card" do |form| %>
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :email %>
+    <%= form.email_field :email, required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password %>
+    <%= form.password_field :password, autocomplete: "new-password" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password_confirmation %>
+    <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
+  </div>
+
+  <%= form.fields_for :user_profile do |profile_form| %>
+    <div class="field">
+      <%= profile_form.label :phone %>
+      <%= profile_form.telephone_field :phone %>
+    </div>
+
+    <div class="field">
+      <%= profile_form.label :address %>
+      <%= profile_form.text_field :address %>
+    </div>
+  <% end %>
+
+  <%= form.submit submit_text %>
+<% end %>
+

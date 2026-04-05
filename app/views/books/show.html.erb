@@ -1,0 +1,25 @@
+<h1><%= @book.title %></h1>
+
+<p>
+  <% if @book.cover_image.attached? %>
+    <%= image_tag url_for(@book.cover_image), alt: "#{@book.title} cover", width: 200 %>
+  <% else %>
+    <%= image_tag "books/default-cover.svg", alt: "#{@book.title} cover", width: 200 %>
+  <% end %>
+</p>
+
+<p><strong>Author:</strong> <%= @book.author %></p>
+<p><strong>ISBN:</strong> <%= @book.isbn %></p>
+<p><strong>Category:</strong> <%= @book.category.name %></p>
+<p><strong>Description:</strong> <%= @book.description %></p>
+<p><strong>Publisher:</strong> <%= @book.publisher.presence || "N/A" %></p>
+<p><strong>Published On:</strong> <%= @book.published_on.presence || "N/A" %></p>
+<p><strong>Available:</strong> <%= @book.available_copies %> / <%= @book.total_copies %></p>
+
+<% if logged_in? && current_user.member? %>
+  <%= button_to "Borrow this book", book_borrowings_path(@book), method: :post %>
+<% elsif !logged_in? %>
+  <p>Please <%= link_to "log in", log_in_path %> to borrow books.</p>
+<% end %>
+
+<p><%= link_to "Back to Books", books_path %></p>

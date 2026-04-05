@@ -1,0 +1,24 @@
+<h1>Admin Dashboard</h1>
+
+<div class="stats">
+  <div class="stat-card">
+    <h3>Active Borrowings</h3>
+    <p><%= @active_borrowings %></p>
+  </div>
+  <div class="stat-card">
+    <h3>Overdue Borrowings</h3>
+    <p><%= @overdue_borrowings %></p>
+  </div>
+  <div class="stat-card">
+    <h3>Borrowings This Week</h3>
+    <p><%= @this_week_borrowings %></p>
+  </div>
+</div>
+
+<p>
+  <%= link_to "Manage Books", admin_books_path, class: "button" %>
+  <%= link_to "Manage Categories", admin_categories_path, class: "button" %>
+  <%= link_to "Manage Users", admin_users_path, class: "button" %>
+  <%= link_to "Manage Borrowings", admin_borrowings_path, class: "button" %>
+</p>
+

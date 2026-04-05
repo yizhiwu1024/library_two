@@ -1,0 +1,34 @@
+<h1>Manage Borrowings</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>User</th>
+      <th>Book</th>
+      <th>Status</th>
+      <th>Borrowed On</th>
+      <th>Due On</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @borrowings.each do |borrowing| %>
+      <tr>
+        <td><%= borrowing.user.name %></td>
+        <td><%= borrowing.book.title %></td>
+        <td><%= borrowing.status %></td>
+        <td><%= borrowing.borrowed_on %></td>
+        <td><%= borrowing.due_on %></td>
+        <td>
+          <% if borrowing.borrowed? || borrowing.overdue? %>
+            <%= button_to "Mark Returned", admin_borrowing_path(borrowing, operation: "return"), method: :patch %>
+            <%= button_to "Mark Overdue", admin_borrowing_path(borrowing, operation: "mark_overdue"), method: :patch %>
+          <% else %>
+            <span>Completed</span>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
